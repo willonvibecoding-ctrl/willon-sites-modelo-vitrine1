@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empório Verde Puro | Produtos a Granel, Chás Especiais &amp; Vida Saudável</title>
+<meta name="description" content="Castanhas selecionadas, chás medicinais, farinhas funcionais, mel puro e suplementos naturais. Compre a granel com entrega rápida ou retirada na loja.">
+
+<!-- Google Fonts: Sora (Display) + Plus Jakarta Sans (Texto) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS CDN & Lucide Icons -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Plus Jakarta Sans', 'sans-serif'],
+          display: ['Sora', 'sans-serif'],
+        },
+        colors: {
+          forest: {
+            950: '#031410',
+            900: '#05201A',
+            850: '#0A2D25',
+            800: '#0F3B31',
+            700: '#165345',
+          },
+          emeraldBrand: {
+            DEFAULT: '#00A862',
+            hover: '#008F53',
+            light: '#2CD98A',
+            glow: 'rgba(0, 168, 98, 0.45)',
+          },
+          cream: {
+            50: '#FAF8F5',
+            100: '#F4EFEA',
+            200: '#E8DFD5',
+            300: '#D5C5B5',
+          },
+          metal: {
+            50: '#F8FAFC',
+            100: '#F1F5F9',
+            200: '#E2E8F0',
+            800: '#1E293B',
+          }
+        },
+        boxShadow: {
+          emeraldGlow: '0 10px 30px -8px rgba(0, 168, 98, 0.45)',
+          card: '0 12px 32px -8px rgba(5, 32, 26, 0.08)',
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-padding-top: 96px; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FAF8F5; }
+  h1, h2, h3, .font-display { font-family: 'Sora', sans-serif; }
+
+  .bg-noise {
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  .grad-hero-forest {
+    background: radial-gradient(120% 120% at 90% 10%, #165345 0%, #05201A 60%, #031410 100%);
+  }
+
+  .faq-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+  .faq-item.open .faq-content {
+    max-height: 400px;
+  }
+  .faq-item.open .faq-chevron {
+    transform: rotate(180deg);
+  }
+  .faq-chevron { transition: transform 0.3s ease; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .focus-ring:focus-visible {
+    outline: 2px solid #00A862;
+    outline-offset: 3px;
+  }
+
+  ::selection { background: #00A862; color: #FFFFFF; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { transition: none !important; opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+
+<body class="text-slate-900 antialiased">
+
+<!-- ================= 1. PREVIEW RIBBON ================= -->
+<div class="bg-forest-950 text-white text-xs sm:text-sm py-2 px-4 relative z-[60] border-b border-white/10">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center">
+    <p class="leading-tight">
+      Você está visualizando o <span class="font-bold text-emeraldBrand-light">Modelo Vitrine 1</span> da <span class="font-bold">Willon Sites</span>
+    </p>
+    <a href="https://wa.me/5511963907597?text=Ol%C3%A1!%20Quero%20o%20site%20Modelo%20Vitrine%205" target="_blank" rel="noopener noreferrer"
+       class="focus-ring inline-flex items-center gap-1.5 bg-emeraldBrand hover:bg-emeraldBrand-hover text-white font-bold text-xs px-4 py-1 rounded-full transition-colors shadow-md whitespace-nowrap">
+      Quero este site
+      <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+    </a>
+  </div>
+</div>
+
+<!-- ================= 2. HEADER / NAVBAR ================= -->
+<header id="header" class="sticky top-0 z-50 bg-forest-900/95 backdrop-blur-md border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20 gap-4">
+      
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 focus-ring rounded-lg shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-emeraldBrand flex items-center justify-center shadow-emeraldGlow text-white shrink-0">
+          <i data-lucide="leaf" class="w-5 h-5 fill-current"></i>
+        </div>
+        <span class="font-display text-xl sm:text-2xl font-extrabold text-white tracking-tight whitespace-nowrap">
+          Verde<span class="text-emeraldBrand-light">Puro</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] xl:text-sm font-medium text-slate-300 shrink-0">
+        <a href="#produtos" class="hover:text-emeraldBrand-light transition-colors focus-ring rounded whitespace-nowrap">Categorias</a>
+        <a href="#diferenciais" class="hover:text-emeraldBrand-light transition-colors focus-ring rounded whitespace-nowrap">Por Que Escolher</a>
+        <a href="#processo" class="hover:text-emeraldBrand-light transition-colors focus-ring rounded whitespace-nowrap">Como Comprar</a>
+        <a href="#depoimentos" class="hover:text-emeraldBrand-light transition-colors focus-ring rounded whitespace-nowrap">Depoimentos</a>
+        <a href="#faq" class="hover:text-emeraldBrand-light transition-colors focus-ring rounded whitespace-nowrap">Dúvidas</a>
+      </nav>
+
+      <!-- Right CTA -->
+      <div class="hidden lg:flex items-center gap-4 xl:gap-6 shrink-0">
+        <a href="tel:+5511963907597" class="flex items-center gap-2 text-slate-300 hover:text-white text-xs xl:text-sm font-semibold transition-colors focus-ring rounded whitespace-nowrap">
+          <i data-lucide="phone-call" class="w-4 h-4 text-emeraldBrand-light shrink-0"></i>
+          <span>(11) 96390-7597</span>
+        </a>
+        <a href="#triagem"
+           class="focus-ring inline-flex items-center gap-2 bg-emeraldBrand hover:bg-emeraldBrand-hover text-white font-bold text-xs xl:text-sm px-4 xl:px-5 py-2.5 rounded-full transition-all shadow-emeraldGlow hover:scale-105 whitespace-nowrap">
+          <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0"></i>
+          <span>Fazer Pedido</span>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button id="menu-btn" aria-label="Abrir menu" aria-expanded="false" class="lg:hidden focus-ring text-white p-2 rounded-lg shrink-0">
+        <i data-lucide="menu" class="w-7 h-7" id="icon-menu"></i>
+        <i data-lucide="x" class="w-7 h-7 hidden" id="icon-close"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu" class="lg:hidden max-h-0 opacity-0 overflow-hidden transition-all duration-300">
+      <nav class="flex flex-col gap-1 pb-6 text-slate-300 font-medium border-t border-white/10 pt-4">
+        <a href="#produtos" class="mobile-link py-3 px-3 rounded-lg hover:bg-white/5 hover:text-emeraldBrand-light transition-colors">Categorias</a>
+        <a href="#diferenciais" class="mobile-link py-3 px-3 rounded-lg hover:bg-white/5 hover:text-emeraldBrand-light transition-colors">Por Que Escolher</a>
+        <a href="#processo" class="mobile-link py-3 px-3 rounded-lg hover:bg-white/5 hover:text-emeraldBrand-light transition-colors">Como Comprar</a>
+        <a href="#depoimentos" class="mobile-link py-3 px-3 rounded-lg hover:bg-white/5 hover:text-emeraldBrand-light transition-colors">Depoimentos</a>
+        <a href="#faq" class="mobile-link py-3 px-3 rounded-lg hover:bg-white/5 hover:text-emeraldBrand-light transition-colors">Dúvidas</a>
+        <a href="#triagem"
+           class="mobile-link mt-3 flex items-center justify-center gap-2 bg-emeraldBrand text-white font-bold text-sm px-5 py-3 rounded-full">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          Pedir pelo WhatsApp
+        </a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 3. HERO SECTION ================= -->
+<section class="relative grad-hero-forest bg-noise overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+      <!-- Coluna Esquerda: Proposta de Valor -->
+      <div class="lg:col-span-7 reveal">
+        <span class="inline-flex items-center gap-2 bg-emeraldBrand/20 border border-emeraldBrand/40 text-emeraldBrand-light text-xs font-bold tracking-wider px-4 py-2 rounded-full uppercase">
+          🌿 Produtos Naturais · Granel Selecionado · Entrega no Bairro
+        </span>
+
+        <h1 class="font-display mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] text-white tracking-tight">
+          Alimentos puros.<br>
+          <span class="text-emeraldBrand-light">Saúde em cada detalhe.</span>
+        </h1>
+
+        <p class="mt-6 text-slate-200 text-base sm:text-lg max-w-xl leading-relaxed">
+          Mais de 300 opções a granel de alta qualidade: castanhas crocantes, farinhas sem glúten, chás orgânicos e suplementos limpos. Peça no WhatsApp para receber no mesmo dia ou retirar na loja.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row gap-4">
+          <a href="#triagem"
+             class="focus-ring group inline-flex items-center justify-center gap-2 bg-emeraldBrand hover:bg-emeraldBrand-hover text-white font-bold px-8 py-4 rounded-full transition-all shadow-emeraldGlow hover:scale-105">
+            Pedir no WhatsApp
+            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+          </a>
+          <a href="#produtos" class="focus-ring inline-flex items-center justify-center gap-2 border border-slate-500/40 text-slate-200 hover:border-emeraldBrand-light hover:text-white font-semibold px-8 py-4 rounded-full transition-colors">
+            Ver Catálogo a Granel
+          </a>
+        </div>
+
+        <!-- Micro-Prova Social -->
+        <div class="mt-10 flex flex-wrap items-center gap-6 pt-6 border-t border-white/10">
+          <div class="flex items-center gap-3">
+            <div class="flex text-amber-400">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-xs text-slate-300 font-medium"><strong class="text-white">4.9 / 5.0</strong> no Google (+480 avaliações)</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-300">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emeraldBrand-light"></i>
+            <span>Laudos de procedência e produtos 100% frescos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Fotografia de Alto Impacto -->
+      <div class="lg:col-span-5 reveal flex justify-center" style="transition-delay: 0.15s">
+        <div class="relative w-full max-w-lg">
+          <div class="absolute -inset-1.5 bg-gradient-to-tr from-emeraldBrand/40 to-teal-400/20 rounded-[2rem] blur-xl opacity-70"></div>
+          
+          <div class="relative rounded-[2rem] overflow-hidden border border-white/15 shadow-2xl aspect-[4/3] bg-forest-950">
+            <img src="./emporio-hero.webp" 
+                 alt="Loja de produtos naturais com potes de vidro, grãos e ambiente moderno" 
+                 class="w-full h-full object-cover object-center">
+          </div>
+
+          <!-- Badge Flutuante de Autoridade -->
+          <div class="absolute -bottom-5 -left-4 sm:left-4 bg-forest-900/95 border border-white/15 rounded-2xl shadow-xl px-5 py-3.5 flex items-center gap-3.5 backdrop-blur-md">
+            <div class="w-10 h-10 rounded-xl bg-emeraldBrand/20 text-emeraldBrand-light flex items-center justify-center shrink-0">
+              <i data-lucide="package-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white leading-tight">Embalagens Seladas a Vácuo</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Máximo frescor e crocância garantidos</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. FAIXA DE CONFIANÇA (TRUST SIGNALS) ================= -->
+<section class="bg-forest-950 border-y border-white/10 py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center reveal">
+      
+      <div class="p-4 rounded-2xl bg-white/5 border border-white/5">
+        <p class="font-display text-3xl sm:text-4xl font-extrabold text-emeraldBrand-light">+300</p>
+        <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1">Opções a Granel e Orgânicos</p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-white/5 border border-white/5">
+        <p class="font-display text-3xl sm:text-4xl font-extrabold text-emeraldBrand-light">Zero</p>
+        <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1">Conservantes Artificiais</p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-white/5 border border-white/5">
+        <p class="font-display text-3xl sm:text-4xl font-extrabold text-emeraldBrand-light">Mesmo Dia</p>
+        <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1">Entrega Rápida em Toda a Região</p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-white/5 border border-white/5">
+        <p class="font-display text-3xl sm:text-4xl font-extrabold text-emeraldBrand-light">100%</p>
+        <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1">Garantia de Satisfação e Pureza</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. QUEBRA DE OBJEÇÕES (DORES X SOLUÇÃO) ================= -->
+<section id="diferenciais" class="py-24 bg-cream-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+      <span class="text-forest-700 text-xs font-bold tracking-[0.2em] uppercase">Qualidade Superior</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-forest-950 mt-2">
+        Cansado de castanhas velhas, produtos caros e falta de procedência?
+      </h2>
+      <p class="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed">
+        Trabalhamos diretamente com cooperativas e produtores auditados. Você escolhe o peso exato que quer levar, sem desperdício e com máxima rotatividade semanal.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Card 1 -->
+      <div class="reveal bg-white rounded-3xl p-8 border border-cream-200 shadow-card hover:-translate-y-1 transition-all">
+        <div class="w-12 h-12 rounded-2xl bg-forest-900 text-emeraldBrand-light flex items-center justify-center mb-6">
+          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg text-forest-950 mb-2">Giro Semanal e Produtos Frescos</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Recebemos lotes frescos toda semana. Castanhas crocantes, farinhas sem umidade e grãos preservados em ambiente climatizado.
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="reveal bg-white rounded-3xl p-8 border border-cream-200 shadow-card hover:-translate-y-1 transition-all" style="transition-delay: 0.05s">
+        <div class="w-12 h-12 rounded-2xl bg-forest-900 text-emeraldBrand-light flex items-center justify-center mb-6">
+          <i data-lucide="scale" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg text-forest-950 mb-2">Pese Exatamente o que Precisa</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Compre a partir de 50g para testar receitas ou em grandes quantidades para o mês, economizando até 40% em relação aos supermercados.
+        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="reveal bg-white rounded-3xl p-8 border border-cream-200 shadow-card hover:-translate-y-1 transition-all" style="transition-delay: 0.1s">
+        <div class="w-12 h-12 rounded-2xl bg-forest-900 text-emeraldBrand-light flex items-center justify-center mb-6">
+          <i data-lucide="truck" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg text-forest-950 mb-2">Delivery Ágil no seu Bairro</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Faça a lista pelo WhatsApp e receba os pacotes selados e identificados no conforto da sua casa no mesmo dia.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. CATEGORIAS EM GRADE (4:3) ================= -->
+<section id="produtos" class="py-24 bg-white border-t border-cream-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <span class="text-forest-700 text-xs font-bold tracking-[0.2em] uppercase">Vitrine de Produtos</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-forest-950 mt-2">Os Queridinhos do Empório</h2>
+      <p class="text-slate-600 mt-3">Alimentos integrais, orgânicos e funcionais fracionados na hora para você.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- Produto 1 -->
+      <div class="reveal bg-cream-50 rounded-3xl overflow-hidden border border-cream-200 hover:shadow-xl transition-all group">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img src="./emporio-servico1.webp" alt="Castanhas e oleaginosas nobres a granel" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="p-6">
+          <h3 class="font-display font-bold text-lg text-forest-950 mb-1.5">Castanhas, Nozes &amp; Sementes</h3>
+          <p class="text-xs font-semibold uppercase tracking-wider text-emeraldBrand mb-3">Castanha-do-Pará, Caju, Amêndoas &amp; Chia</p>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">Cruas, torradas ou sem sal. Ricas em gorduras boas, antioxidantes e selênio para sua imunidade diária.</p>
+          <a href="https://wa.me/5511963907597?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20Castanhas%20e%20Oleaginosas%20a%20granel." target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 text-xs font-bold text-forest-800 hover:text-emeraldBrand transition-colors">
+            Pedir pelo WhatsApp →
+          </a>
+        </div>
+      </div>
+
+      <!-- Produto 2 -->
+      <div class="reveal bg-cream-50 rounded-3xl overflow-hidden border border-cream-200 hover:shadow-xl transition-all group" style="transition-delay: 0.05s">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img src="./emporio-servico2.webp" alt="Chás medicinais e infusões aromáticas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="p-6">
+          <h3 class="font-display font-bold text-lg text-forest-950 mb-1.5">Chás Medicinais &amp; Blends Aromáticos</h3>
+          <p class="text-xs font-semibold uppercase tracking-wider text-emeraldBrand mb-3">Digestivos, Calmantes &amp; Desintoxicantes</p>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">Ervas puras colhidas no tempo certo: camomila inteira, hibisco egípcio, capim-limão, matcha e blends para sono.</p>
+          <a href="https://wa.me/5511963907597?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20Ch%C3%A1s%20e%20Infus%C3%B5es." target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 text-xs font-bold text-forest-800 hover:text-emeraldBrand transition-colors">
+            Pedir pelo WhatsApp →
+          </a>
+        </div>
+      </div>
+
+      <!-- Produto 3 -->
+      <div class="reveal bg-cream-50 rounded-3xl overflow-hidden border border-cream-200 hover:shadow-xl transition-all group" style="transition-delay: 0.1s">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img src="./emporio-servico3.webp" alt="Farinhas funcionais e grãos sem glúten" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="p-6">
+          <h3 class="font-display font-bold text-lg text-forest-950 mb-1.5">Farinhas Funcionais &amp; Fibras</h3>
+          <p class="text-xs font-semibold uppercase tracking-wider text-emeraldBrand mb-3">Farinha de Amêndoas, Aveia &amp; Psyllium</p>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">Ingredientes essenciais para receitas low-carb, fit e saudáveis. Alta densidade nutricional para o seu dia.</p>
+          <a href="https://wa.me/5511963907597?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20Farinhas%20Funcionais%20e%20Fibras." target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 text-xs font-bold text-forest-800 hover:text-emeraldBrand transition-colors">
+            Pedir pelo WhatsApp →
+          </a>
+        </div>
+      </div>
+
+      <!-- Produto 4 -->
+      <div class="reveal bg-cream-50 rounded-3xl overflow-hidden border border-cream-200 hover:shadow-xl transition-all group">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img src="./emporio-servico4.webp" alt="Mel puro silvestre e própolis verde" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="p-6">
+          <h3 class="font-display font-bold text-lg text-forest-950 mb-1.5">Mel Puro, Própolis &amp; Derivados</h3>
+          <p class="text-xs font-semibold uppercase tracking-wider text-emeraldBrand mb-3">Apiários Certificados e Sem Adição de Açúcar</p>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">Mel silvestre de florada nativa, própolis verde em gotas, pólen desidratado e geleia real para energia vital.</p>
+          <a href="https://wa.me/5511963907597?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20Mel%20Puro%20e%20Pr%C3%B3polis." target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 text-xs font-bold text-forest-800 hover:text-emeraldBrand transition-colors">
+            Pedir pelo WhatsApp →
+          </a>
+        </div>
+      </div>
+
+      <!-- Produto 5 -->
+      <div class="reveal bg-cream-50 rounded-3xl overflow-hidden border border-cream-200 hover:shadow-xl transition-all group" style="transition-delay: 0.05s">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img src="./emporio-servico5.webp" alt="Suplementos veganos, creatina e colágeno" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="p-6">
+          <h3 class="font-display font-bold text-lg text-forest-950 mb-1.5">Suplementação Limpa &amp; Fitoterapia</h3>
+          <p class="text-xs font-semibold uppercase tracking-wider text-emeraldBrand mb-3">Creatina Pura, Colágeno &amp; Proteínas Vegetais</p>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">Suplementos com fórmulas puras, livres de adoçantes artificiais ou corantes químicos. Desempenho e saúde.</p>
+          <a href="https://wa.me/5511963907597?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20Suplementos%20Naturais." target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 text-xs font-bold text-forest-800 hover:text-emeraldBrand transition-colors">
+            Pedir pelo WhatsApp →
+          </a>
+        </div>
+      </div>
+
+      <!-- Produto 6 -->
+      <div class="reveal bg-cream-50 rounded-3xl overflow-hidden border border-cream-200 hover:shadow-xl transition-all group" style="transition-delay: 0.1s">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img src="./emporio-servico6.webp" alt="Frutas secas nobres e snacks saudáveis" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="p-6">
+          <h3 class="font-display font-bold text-lg text-forest-950 mb-1.5">Snacks Saudáveis &amp; Frutas Desidratadas</h3>
+          <p class="text-xs font-semibold uppercase tracking-wider text-emeraldBrand mb-3">Chips de Coco, Tâmaras &amp; Cranberries</p>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">Opções práticas e saborosas para o lanche da tarde sem adição de açúcar, conservantes ou fritura.</p>
+          <a href="https://wa.me/5511963907597?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20Snacks%20e%20Frutas%20Secas." target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 text-xs font-bold text-forest-800 hover:text-emeraldBrand transition-colors">
+            Pedir pelo WhatsApp →
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. PROCESSO EM 4 ETAPAS ================= -->
+<section id="processo" class="py-24 bg-forest-950 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <span class="text-emeraldBrand-light text-xs font-bold tracking-[0.2em] uppercase">Simples e Rápido</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2">Como Fazer o Seu Pedido</h2>
+      <p class="text-slate-300 mt-3">Receba seus produtos frescos em 4 passos descomplicados.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+      <div class="hidden lg:block absolute top-8 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-emeraldBrand/20 via-emeraldBrand to-emeraldBrand/20 z-0"></div>
+
+      <!-- Passo 1 -->
+      <div class="reveal text-center relative z-10">
+        <div class="w-16 h-16 rounded-2xl bg-forest-850 text-emeraldBrand-light font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-6 shadow-emeraldGlow border border-emeraldBrand/30">01</div>
+        <h3 class="font-display font-bold text-lg text-white mb-2">Envie Sua Lista</h3>
+        <p class="text-sm text-slate-300 leading-relaxed">Mande os itens e quantidades pelo WhatsApp ou use nosso formulário rápido.</p>
+      </div>
+
+      <!-- Passo 2 -->
+      <div class="reveal text-center relative z-10" style="transition-delay: 0.05s">
+        <div class="w-16 h-16 rounded-2xl bg-forest-850 text-emeraldBrand-light font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-6 shadow-emeraldGlow border border-emeraldBrand/30">02</div>
+        <h3 class="font-display font-bold text-lg text-white mb-2">Separação Cuidadosa</h3>
+        <p class="text-sm text-slate-300 leading-relaxed">Pesamos os produtos a granel e selamos em embalagens com fecho hermético.</p>
+      </div>
+
+      <!-- Passo 3 -->
+      <div class="reveal text-center relative z-10" style="transition-delay: 0.1s">
+        <div class="w-16 h-16 rounded-2xl bg-forest-850 text-emeraldBrand-light font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-6 shadow-emeraldGlow border border-emeraldBrand/30">03</div>
+        <h3 class="font-display font-bold text-lg text-white mb-2">Pagamento Seguro</h3>
+        <p class="text-sm text-slate-300 leading-relaxed">Pague com Pix ou cartão no momento da entrega ou retirada no balcão.</p>
+      </div>
+
+      <!-- Passo 4 -->
+      <div class="reveal text-center relative z-10" style="transition-delay: 0.15s">
+        <div class="w-16 h-16 rounded-2xl bg-forest-850 text-emeraldBrand-light font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-6 shadow-emeraldGlow border border-emeraldBrand/30">04</div>
+        <h3 class="font-display font-bold text-lg text-white mb-2">Entrega Rápida</h3>
+        <p class="text-sm text-slate-300 leading-relaxed">Receba seus produtos no mesmo dia ou passe para retirar sem filas.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. DEPOIMENTOS ================= -->
+<section id="depoimentos" class="py-24 bg-cream-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <span class="text-forest-700 text-xs font-bold tracking-[0.2em] uppercase">Avaliações Reais</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-forest-950 mt-2">Quem Compra, Recomenda</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Depoimento 1 -->
+      <div class="reveal bg-white rounded-3xl p-8 border border-cream-200 shadow-card">
+        <div class="flex text-amber-400 gap-1 mb-4">
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+        </div>
+        <p class="text-slate-700 text-sm leading-relaxed mb-6">
+          "Melhor empório do bairro! As castanhas de caju são super crocantes e os chás têm um aroma incrível. O atendimento no WhatsApp é super atencioso e a entrega chega rapidinho."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-forest-900 text-emeraldBrand-light font-bold text-sm flex items-center justify-center">AB</div>
+          <div>
+            <p class="font-bold text-forest-950 text-sm">Amanda Bueno</p>
+            <p class="text-xs text-slate-500">Cliente Fiel · Pedidos Semanais</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Depoimento 2 -->
+      <div class="reveal bg-white rounded-3xl p-8 border border-cream-200 shadow-card" style="transition-delay: 0.05s">
+        <div class="flex text-amber-400 gap-1 mb-4">
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+        </div>
+        <p class="text-slate-700 text-sm leading-relaxed mb-6">
+          "Economizo muito comprando a granel aqui. Farinha de amêndoas e psyllium com preços justos e ótima qualidade. As embalagens vêm muito bem fechadas."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-forest-900 text-emeraldBrand-light font-bold text-sm flex items-center justify-center">RM</div>
+          <div>
+            <p class="font-bold text-forest-950 text-sm">Ricardo Martins</p>
+            <p class="text-xs text-slate-500">Adepto Low-Carb</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Depoimento 3 -->
+      <div class="reveal bg-white rounded-3xl p-8 border border-cream-200 shadow-card" style="transition-delay: 0.1s">
+        <div class="flex text-amber-400 gap-1 mb-4">
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+        </div>
+        <p class="text-slate-700 text-sm leading-relaxed mb-6">
+          "O mel silvestre e o própolis verde são maravilhosos, dá para sentir a pureza. Faço meus pedidos mensais pelo WhatsApp sem complicações."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-forest-900 text-emeraldBrand-light font-bold text-sm flex items-center justify-center">CS</div>
+          <div>
+            <p class="font-bold text-forest-950 text-sm">Camila Siqueira</p>
+            <p class="text-xs text-slate-500">Nutricionista</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9. TRIAGEM & PEDIDO IMEDIATO ================= -->
+<section id="triagem" class="py-20 bg-white border-t border-cream-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-gradient-to-br from-forest-900 via-forest-950 to-forest-900 rounded-[2.5rem] p-8 sm:p-12 lg:p-16 border border-white/10 shadow-2xl relative overflow-hidden">
+      
+      <!-- Efeitos de Fundo -->
+      <div class="absolute -top-24 -right-24 w-80 h-80 bg-emeraldBrand/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-teal-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="grid lg:grid-cols-12 gap-12 items-center relative z-10">
+        
+        <!-- Texto explicativo -->
+        <div class="lg:col-span-6 reveal">
+          <span class="inline-flex items-center gap-2 bg-emeraldBrand/20 border border-emeraldBrand/40 text-emeraldBrand-light text-xs font-bold tracking-wider px-4 py-2 rounded-full uppercase">
+            ✦ Atendimento Ágil no WhatsApp
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-4 leading-tight">
+            Pronto para abastecer sua despensa com alimentos saudáveis?
+          </h2>
+          <p class="text-slate-300 mt-5 leading-relaxed text-sm sm:text-base">
+            Envie sua lista ou os produtos de interesse ao lado. Nossa equipe pesa, separa tudo com fecho hermético e combina a entrega no mesmo dia.
+          </p>
+
+          <div class="mt-8 space-y-3.5">
+            <div class="flex items-center gap-3 text-sm text-slate-200">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-emeraldBrand-light shrink-0"></i>
+              Opção de entrega em domicílio ou retirada no balcão
+            </div>
+            <div class="flex items-center gap-3 text-sm text-slate-200">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-emeraldBrand-light shrink-0"></i>
+              Fracionamento exato no peso que você desejar
+            </div>
+            <div class="flex items-center gap-3 text-sm text-slate-200">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-emeraldBrand-light shrink-0"></i>
+              Pagamento facilitado no Pix ou cartão
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulário de Pedido -->
+        <div class="lg:col-span-6 reveal">
+          <div class="bg-forest-900/90 border border-white/10 rounded-3xl p-6 sm:p-8 shadow-xl backdrop-blur-md">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+              <div>
+                <p class="text-xs font-bold text-emeraldBrand-light uppercase tracking-wider">Monte Seu Pedido</p>
+                <h3 class="text-lg font-bold text-white font-display mt-0.5">Separação a Granel</h3>
+              </div>
+              <span class="w-10 h-10 rounded-xl bg-emeraldBrand/20 border border-emeraldBrand/30 flex items-center justify-center text-emeraldBrand-light">
+                <i data-lucide="shopping-basket" class="w-5 h-5"></i>
+              </span>
+            </div>
+
+            <form id="emporioForm" class="space-y-4">
+              <div>
+                <label for="categoriaInteresse" class="block text-xs font-semibold text-slate-300 mb-1.5">O que você gostaria de pedir?</label>
+                <select id="categoriaInteresse" class="w-full bg-forest-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:border-emeraldBrand outline-none">
+                  <option value="Castanhas, Nozes e Sementes a Granel">Castanhas, Nozes e Sementes a Granel</option>
+                  <option value="Chás Medicinais e Ervas Aromáticas">Chás Medicinais e Ervas Aromáticas</option>
+                  <option value="Farinhas Funcionais e Fibras">Farinhas Funcionais e Fibras</option>
+                  <option value="Mel Puro, Própolis e Geleia Real">Mel Puro, Própolis e Geleia Real</option>
+                  <option value="Suplementação Limpa e Vitaminas">Suplementação Limpa e Vitaminas</option>
+                  <option value="Frutas Secas e Snacks Saudáveis">Frutas Secas e Snacks Saudáveis</option>
+                  <option value="Lista Completa de Compras">Quero enviar minha lista completa de itens</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="tipoEntrega" class="block text-xs font-semibold text-slate-300 mb-1.5">Forma de Retirada / Entrega</label>
+                <select id="tipoEntrega" class="w-full bg-forest-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:border-emeraldBrand outline-none">
+                  <option value="Entrega em domicílio (Delivery no Bairro)">Entrega em domicílio (Delivery no Bairro)</option>
+                  <option value="Retirada no balcão da loja">Retirar no balcão da loja</option>
+                  <option value="Quero consultar taxa de entrega">Consultar disponibilidade para meu endereço</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="nomeCliente" class="block text-xs font-semibold text-slate-300 mb-1.5">Seu Nome</label>
+                  <input type="text" id="nomeCliente" required placeholder="Ex: Patrícia Lima" class="w-full bg-forest-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:border-emeraldBrand outline-none placeholder:text-slate-500">
+                </div>
+                <div>
+                  <label for="whatsCliente" class="block text-xs font-semibold text-slate-300 mb-1.5">WhatsApp com DDD</label>
+                  <input type="tel" id="whatsCliente" required placeholder="(11) 96390-7597" class="w-full bg-forest-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:border-emeraldBrand outline-none placeholder:text-slate-500">
+                </div>
+              </div>
+
+              <button type="submit" class="w-full bg-emeraldBrand hover:bg-emeraldBrand-hover transition-colors text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-emeraldGlow text-sm mt-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                Enviar Pedido no WhatsApp
+              </button>
+              <p class="text-[11px] text-center text-slate-400">Respondemos em minutos com os valores e disponibilidade dos itens.</p>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10. FAQ SECTION ================= -->
+<section id="faq" class="py-24 bg-white">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center mb-14 reveal">
+      <span class="text-forest-700 text-xs font-bold tracking-[0.2em] uppercase">Tire Suas Dúvidas</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-forest-950 mt-2">Perguntas Frequentes</h2>
+    </div>
+
+    <div class="space-y-4">
+
+      <div class="faq-item reveal bg-cream-50 rounded-2xl border border-cream-200 overflow-hidden">
+        <button class="faq-toggle focus-ring w-full flex items-center justify-between gap-4 text-left p-6" aria-expanded="false">
+          <span class="font-bold text-forest-950 text-sm sm:text-base">Qual é o pedido mínimo para entrega em domicílio?</span>
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-emeraldBrand shrink-0"></i>
+        </button>
+        <div class="faq-content px-6">
+          <p class="text-slate-600 pb-6 text-sm leading-relaxed">
+            Para entregas no bairro temos valor mínimo de apenas R$ 40,00, com frete grátis para compras acima de R$ 120,00. Para retirada na loja não há valor mínimo.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal bg-cream-50 rounded-2xl border border-cream-200 overflow-hidden">
+        <button class="faq-toggle focus-ring w-full flex items-center justify-between gap-4 text-left p-6" aria-expanded="false">
+          <span class="font-bold text-forest-950 text-sm sm:text-base">Como os produtos a granel são embalados?</span>
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-emeraldBrand shrink-0"></i>
+        </button>
+        <div class="faq-content px-6">
+          <p class="text-slate-600 pb-6 text-sm leading-relaxed">
+            Todos os itens a granel são fracionados com luvas e utensílios esterilizados, selados a vácuo ou em embalagens herméticas com fecho zip e etiquetados com data de validade e peso exato.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal bg-cream-50 rounded-2xl border border-cream-200 overflow-hidden">
+        <button class="faq-toggle focus-ring w-full flex items-center justify-between gap-4 text-left p-6" aria-expanded="false">
+          <span class="font-bold text-forest-950 text-sm sm:text-base">Quais são as formas de pagamento disponíveis?</span>
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-emeraldBrand shrink-0"></i>
+        </button>
+        <div class="faq-content px-6">
+          <p class="text-slate-600 pb-6 text-sm leading-relaxed">
+            Aceitamos Pix (com confirmação imediata), cartões de crédito e débito na maquininha móvel do entregador e vale-alimentação/refeição selecionados.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal bg-cream-50 rounded-2xl border border-cream-200 overflow-hidden">
+        <button class="faq-toggle focus-ring w-full flex items-center justify-between gap-4 text-left p-6" aria-expanded="false">
+          <span class="font-bold text-forest-950 text-sm sm:text-base">Vocês vendem produtos sem glúten e veganos?</span>
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-emeraldBrand shrink-0"></i>
+        </button>
+        <div class="faq-content px-6">
+          <p class="text-slate-600 pb-6 text-sm leading-relaxed">
+            Sim! Contamos com uma linha extensa de farinhas sem glúten, leites vegetais em pó, proteínas vegetais (arroz, ervilha) e petiscos 100% veganos.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= 11. BANNER FINAL CTA ================= -->
+<section class="grad-hero-forest bg-noise py-20 text-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+    <div class="w-16 h-16 rounded-2xl bg-emeraldBrand/20 border border-emeraldBrand/40 flex items-center justify-center text-emeraldBrand-light mx-auto mb-6">
+      <i data-lucide="leaf" class="w-8 h-8 fill-current"></i>
+    </div>
+    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mb-4">
+      Sua alimentação saudável começa com escolhas puras.
+    </h2>
+    <p class="text-slate-200 text-base sm:text-lg mb-8 max-w-xl mx-auto">
+      Faça seu pedido agora pelo WhatsApp e receba castanhas frescas, grãos e chás no conforto da sua casa.
+    </p>
+    <a href="https://wa.me/5511963907597?text=Ol%C3%A1!%20Quero%20fazer%20meu%20pedido%20no%20Emp%C3%B3rio%20Verde%20Puro." target="_blank" rel="noopener noreferrer"
+       class="focus-ring group inline-flex items-center gap-2.5 bg-emeraldBrand hover:bg-emeraldBrand-hover text-white font-bold text-base px-9 py-4 rounded-full transition-all shadow-emeraldGlow hover:scale-105">
+      <i data-lucide="message-circle" class="w-5 h-5"></i>
+      Fazer Pedido no WhatsApp Agora
+    </a>
+  </div>
+</section>
+
+<!-- ================= 12. FOOTER / INFORMAÇÕES LOCAIS ================= -->
+<footer id="localizacao" class="bg-forest-950 text-slate-400 pt-16 pb-8 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
+
+      <div>
+        <div class="flex items-center gap-2.5 mb-4">
+          <div class="w-9 h-9 rounded-lg bg-emeraldBrand flex items-center justify-center text-white">
+            <i data-lucide="leaf" class="w-4.5 h-4.5 fill-current"></i>
+          </div>
+          <span class="font-display text-lg font-bold text-white">Verde<span class="text-emeraldBrand-light">Puro</span></span>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed mb-4">
+          Empório de alimentos naturais, castanhas nobres a granel, chás medicinais e produtos funcionais para sua rotina saudável.
+        </p>
+        <p class="text-[11px] text-slate-500">CNPJ 00.000.000/0001-00</p>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold text-sm mb-4">Navegação</h4>
+        <ul class="space-y-2.5 text-xs text-slate-400">
+          <li><a href="#produtos" class="hover:text-emeraldBrand-light transition-colors">Categorias a Granel</a></li>
+          <li><a href="#diferenciais" class="hover:text-emeraldBrand-light transition-colors">Por Que Escolher</a></li>
+          <li><a href="#processo" class="hover:text-emeraldBrand-light transition-colors">Como Comprar</a></li>
+          <li><a href="#triagem" class="hover:text-emeraldBrand-light transition-colors">Faça Seu Pedido</a></li>
+          <li><a href="#depoimentos" class="hover:text-emeraldBrand-light transition-colors">Avaliações de Clientes</a></li>
+          <li><a href="#faq" class="hover:text-emeraldBrand-light transition-colors">Dúvidas Frequentes</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold text-sm mb-4">Contato &amp; Loja</h4>
+        <ul class="space-y-2.5 text-xs text-slate-400">
+          <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-emeraldBrand-light"></i> (11) 96390-7597</li>
+          <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-emeraldBrand-light"></i> contato@verdepuroemporio.com.br</li>
+          <li class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-emeraldBrand-light mt-0.5"></i> Av. das Nações, 850 – Centro, São Paulo / SP</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold text-sm mb-4">Horário de Funcionamento</h4>
+        <ul class="space-y-2 text-xs text-slate-400">
+          <li class="flex justify-between"><span>Segunda a Sexta:</span> <strong class="text-slate-200">08h30 às 19h</strong></li>
+          <li class="flex justify-between"><span>Sábado:</span> <strong class="text-slate-200">08h30 às 17h</strong></li>
+          <li class="flex justify-between"><span>Domingo:</span> <strong class="text-slate-200">09h às 13h</strong></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>© <span id="year"></span> Verde Puro Empório Natural. Todos os direitos reservados.</p>
+      <p>Site modelo por <span class="text-emeraldBrand-light font-semibold">Willon Sites</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= SCRIPT COMPLETO ================= -->
+<script>
+  lucide.createIcons();
+
+  // Mobile Menu
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconMenu = document.getElementById('icon-menu');
+  const iconClose = document.getElementById('icon-close');
+  let menuOpen = false;
+
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    menuBtn.setAttribute('aria-expanded', String(menuOpen));
+    if (menuOpen) {
+      mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
+      mobileMenu.style.opacity = '1';
+      iconMenu.classList.add('hidden');
+      iconClose.classList.remove('hidden');
+    } else {
+      mobileMenu.style.maxHeight = '0px';
+      mobileMenu.style.opacity = '0';
+      iconMenu.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    }
+  }
+
+  menuBtn.addEventListener('click', toggleMenu);
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => { if (menuOpen) toggleMenu(); });
+  });
+
+  // FAQ Accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const btn = item.querySelector('.faq-toggle');
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(openItem => {
+        if (openItem !== item) {
+          openItem.classList.remove('open');
+          openItem.querySelector('.faq-toggle').setAttribute('aria-expanded', 'false');
+        }
+      });
+      item.classList.toggle('open', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+
+  // Formulário de Pedido Integrado ao WhatsApp
+  const emporioForm = document.getElementById('emporioForm');
+  emporioForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const categoria = document.getElementById('categoriaInteresse').value;
+    const entrega = document.getElementById('tipoEntrega').value;
+    const nome = document.getElementById('nomeCliente').value.trim();
+    const whats = document.getElementById('whatsCliente').value.trim();
+
+    const mensagem = `Olá! Meu nome é ${nome}. Gostaria de fazer um pedido de: ${categoria} (${entrega}). Meu WhatsApp de contato é: ${whats}.`;
+    const url = `https://wa.me/5511963907597?text=${encodeURIComponent(mensagem)}`;
+    window.open(url, '_blank', 'noopener');
+  });
+
+  // Scroll Reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Ano Dinâmico
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
